@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>EV Range Calculator</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>EV Range Calculator</h1>
+
+      <form id="ev-range-calculator" class="calculator-form">
+        <fieldset>
+          <legend>Inputs</legend>
+
+          <div class="related-values three-col">
+            <div class="input-group">
+              <label for="current-charge">Current Battery Charge</label>
+              <div class="input-number">
+                <input
+                  id="current-charge"
+                  type="number"
+                  min="0"
+                  max="100"
+                  aria-describedby="current-range-unit"
+                />
+                <span id="current-charge-unit" class="input-unit">%</span>
+              </div>
+              <input
+                type="range"
+                id="current-charge-slider"
+                name="current-charge-slider"
+                min="0"
+                max="100"
+              />
+            </div>
+
+            <div class="input-group">
+              <label for="charge-speed">Charge Speed</label>
+              <div class="input-number">
+                <input
+                  id="charge-speed"
+                  type="number"
+                  min="0"
+                  max="500"
+                  aria-describedby="charge-speed-unit"
+                />
+                <span id="charge-speed-unit" class="input-unit">kW</span>
+              </div>
+              <input
+                type="range"
+                id="charge-speed-slider"
+                name="charge-speed-slider"
+                min="0"
+                max="500"
+              />
+            </div>
+
+            <div class="input-group">
+              <label for="target-range">Target Range</label>
+              <div class="input-number">
+                <input
+                  id="target-range"
+                  type="number"
+                  min="0"
+                  max="500"
+                  aria-describedby="target-range-unit"
+                />
+                <span id="target-range-unit" class="input-unit">mi</span>
+              </div>
+              <input
+                type="range"
+                id="target-range-slider"
+                name="target-range-slider"
+                min="0"
+                max="500"
+              />
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Assumptions/Calculated Values</legend>
+
+          <div class="related-values three-col">
+            <div class="input-group">
+              <label for="full-range">Range at Full Battery</label>
+              <div class="input-number">
+                <input
+                  id="full-range"
+                  type="number"
+                  aria-describedby="full-range-unit"
+                  disabled
+                />
+                <span id="full-range-unit" class="input-unit">mi</span>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="battery-size">Battery Size</label>
+              <div class="input-number">
+                <input
+                  id="battery-size"
+                  type="number"
+                  aria-describedby="battery-size-unit"
+                  disabled
+                />
+                <span id="battery-size-unit" class="input-unit">kWh</span>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="current-range">Current Range</label>
+              <div class="input-number">
+                <input
+                  id="current-range"
+                  type="number"
+                  aria-describedby="current-range-unit"
+                  disabled
+                />
+                <span id="current-range-unit" class="input-unit">mi</span>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Outputs</legend>
+
+          <div class="related-values two-col">
+            <div class="output-group">
+              <label for="target-charge">Target Charge (%)</label>
+              <output
+                id="target-charge"
+                for="current-charge charge-speed target-range full-range battery-size"
+              ></output>
+            </div>
+
+            <div class="output-group">
+              <label for="charge-time">Time to Charge (min)</label>
+              <output
+                id="charge-time"
+                for="current-charge charge-speed target-range full-range battery-size"
+              ></output>
+            </div>
+          </div>
+        </fieldset>
+
+        <svg
+          viewBox="0 0 560 250"
+          xmlns="http://w3.org"
+          class="responsive-graph"
+        >
+          <!-- Definitions block to configure the gradient fade coloring effect -->
+          <defs>
+            <linearGradient id="chart-gradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#10b981" stop-opacity="0.3" />
+              <stop offset="100%" stop-color="#10b981" stop-opacity="0.0" />
+            </linearGradient>
+          </defs>
+
+          <!-- Background Grid Lines -->
+          <line x1="100" y1="30" x2="500" y2="30" class="grid-line" />
+          <line x1="100" y1="72.5" x2="500" y2="72.5" class="grid-line" />
+          <line x1="100" y1="115" x2="500" y2="115" class="grid-line" />
+          <line x1="100" y1="157.5" x2="500" y2="157.5" class="grid-line" />
+
+          <!-- Axes -->
+          <line x1="100" y1="200" x2="500" y2="200" class="axis" />
+          <line x1="100" y1="20" x2="100" y2="200" class="axis" />
+
+          <!-- Fixed Static Y-Axis Labels (0 to 280 Miles) -->
+          <text x="90" y="34" class="labels" text-anchor="end">
+            280 mi (100%)
+          </text>
+          <text x="90" y="76.5" class="labels" text-anchor="end">
+            210 mi (75%)
+          </text>
+          <text x="90" y="119" class="labels" text-anchor="end">
+            140 mi (50%)
+          </text>
+          <text x="90" y="161.5" class="labels" text-anchor="end">
+            70 mi (25%)
+          </text>
+          <text x="90" y="204" class="labels" text-anchor="end">0 mi (0%)</text>
+
+          <!-- Dynamic X-Axis Labels -->
+          <text id="x-label-start" y="220" class="labels" text-anchor="middle">
+            0 min
+          </text>
+          <text id="x-label-end" y="220" class="labels" text-anchor="middle">
+            -- min
+          </text>
+          <text
+            x="300"
+            y="245"
+            class="labels"
+            text-anchor="middle"
+            style="font-weight: bold"
+          >
+            Charging Time (Minutes)
+          </text>
+
+          <!-- Chart Graphic Markups -->
+          <polygon id="chart-area" points="" class="chart-area" />
+          <polyline id="chart-line" points="" class="line" />
+
+          <!-- Point 1 (Start) -->
+          <circle id="point1-circle" cx="0" cy="0" r="6" class="point" />
+          <text
+            id="point1-text"
+            x="0"
+            y="0"
+            class="data-label"
+            text-anchor="middle"
+          ></text>
+
+          <!-- Point 2 (End) -->
+          <circle id="point2-circle" cx="0" cy="0" r="6" class="point" />
+          <text
+            id="point2-text"
+            x="0"
+            y="0"
+            class="data-label"
+            text-anchor="middle"
+          ></text>
+        </svg>
+      </form>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+  --ff-sans: 'Roboto', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+*:not(dialog) {
+  margin: 0;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+html {
+  font-family: var(--ff-sans);
+}
+
+main {
+  width: min(720px, 100% - 2 * 2rem);
+  margin-inline: auto;
+  margin-block: 2rem;
+}
+
+h1 {
+  margin-block-end: 1em;
+}
+
+.calculator-form > * + * {
+  margin-block-start: 2em;
+}
+
+fieldset {
+  padding: 1.5rem;
+}
+
+.related-values {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (width > 720px) {
+  .three-col {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .two-col {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.input-group,
+.output-group {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.output-group {
+  justify-items: center;
+
+  label {
+    font-weight: 500;
+  }
+
+  output {
+    font-size: 1.75rem;
+  }
+}
+
+input[type='range'] {
+  inline-size: 100%;
+}
+
+input[type='number'] {
+  inline-size: 100%;
+  font-size: 16px;
+  line-height: 1;
+}
+
+input[type='number']:disabled {
+  cursor: not-allowed;
+}
+
+.input-number {
+  border: 1px solid #ccc;
+  overflow: hidden;
+  border-radius: 0.5rem;
+
+  display: flex;
+
+  input {
+    padding: 0.25rem 0.5rem;
+    flex-grow: 1;
+    border: none;
+    outline: none;
+  }
+
+  .input-unit {
+    padding: 0.5rem;
+    color: #555;
+    background-color: #ddd;
+  }
+}
+
+.input-number:focus-within {
+  outline: 1px solid blue;
+}
+
+.responsive-graph {
+  inline-size: 100%;
+  block-size: auto;
+  display: block;
+  background-color: #f9fafb;
+  border-radius: 8px;
+}
+
+.grid-line {
+  stroke: #e2e8f0;
+  stroke-width: 1;
+  stroke-dasharray: 4, 4;
+}
+
+.axis {
+  stroke: #4a5568;
+  stroke-width: 2;
+}
+
+.line {
+  fill: none;
+  stroke: #10b981; /* EV Green */
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.chart-area {
+  fill: url(#chart-gradient);
+}
+
+.point {
+  fill: #10b981;
+  stroke: white;
+  stroke-width: 2;
+}
+
+.labels {
+  font-size: 11px;
+  fill: #718096;
+}
+
+.data-label {
+  font-size: 11px;
+  font-weight: bold;
+  fill: #1a1f2c;
+}
