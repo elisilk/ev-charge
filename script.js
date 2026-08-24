@@ -12,7 +12,6 @@ https://blinkcharging.com/charge/electric-vehicle-charging-time-calculator
 https://www.reddit.com/r/evcharging/comments/1cnsg9g/calculating_charging_time_for_electric_vehicles/
 
 https://utopia.fyi/type/calculator/
-
 */
 
 /* State */
